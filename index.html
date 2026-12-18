@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Meme 😂</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #ffdf00; }
+    iframe {
+      width: 100%;
+      max-width: 560px;
+      height: 650px;
+      border: 0;
+      border-radius: 12px;
+    }
+    button {
+      padding: 14px 20px;
+      background: #ffdf00;
+      border: 0;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>😂 RANDOM MEME 😂</h1>
+  <p>Tekan tombol untuk ganti meme!</p>
+
+  <iframe id="video"
+    src="https://www.tiktok.com/embed/7716018395086392583"
+    allowfullscreen>
+  </iframe>
+
+  <br><br>
+  <button onclick="nextMeme()">🎲 MEME BERIKUTNYA</button>
+
+  <script>
+    const videos = [
+      "7716018395086392583"
+    ];
+
+    function nextMeme() {
+      const id = videos[
+        Math.floor(Math.random() * videos.length)
+      ];
+      document.getElementById("video").src =
+        "https://www.tiktok.com/embed/" + id;
+    }
+  </script>
+</body>
+</html>
