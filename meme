@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Meme 😂</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px 15px;
+    }
+    h1 { color: #ffdf00; }
+    .video {
+      max-width: 700px;
+      margin: 25px auto;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 15px;
+    }
+    button {
+      background: #ffdf00;
+      color: #111;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 22px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>😂 RANDOM MEME 😂</h1>
+  <p>Siap-siap ketawa!</p>
+
+  <div class="video">
+    <iframe id="player"
+      src="https://www.youtube.com/embed/QH2-TGUlwu4?autoplay=1&mute=1"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <button onclick="randomMeme()">🎲 MEME BERIKUTNYA</button>
+  <p>Share ke temanmu kalau berani 😈</p>
+
+  <script>
+    const memes = [
+      "QH2-TGUlwu4",
+      "dQw4w9WgXcQ",
+      "j5a0jTc9S10"
+    ];
+
+    let last = 0;
+
+    function randomMeme() {
+      let next;
+      do {
+        next = Math.floor(Math.random() * memes.length);
+      } while (next === last && memes.length > 1);
+
+      last = next;
+      document.getElementById("player").src =
+        "https://www.youtube.com/embed/" +
+        memes[next] + "?autoplay=1&mute=1";
+    }
+  </script>
+</body>
+</html>
